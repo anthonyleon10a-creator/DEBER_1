@@ -1,0 +1,87 @@
+from persona import Persona
+
+class Cliente(Persona):
+    """
+    Clase que hereda de Persona para crear un objeto de tipo Cliente
+    (Usa nombres de atributos internos distintos para demostrar la estructura)
+    """
+    
+    def __init__(self, codigo: int, ingreso_mensual: float, nombre_completo: str, correo_electronico: str, 
+                 sexo: str, edad_persona: int, profesion: str, documento: str, 
+                 fecha_registro: str, nivel_membresia: str):
+        
+        # Llamar al constructor de la clase padre (Persona).
+        # Usamos los nombres de los parámetros que espera la clase Persona (nombre, email, etc.)
+        Persona.__init__(self, nombre=nombre_completo, email=correo_electronico, genero=sexo, 
+                          edad=edad_persona, ocupacion=profesion, cedula=documento)
+        
+        # Atributos específicos de Cliente (con nombres nuevos)
+        self._codigo = codigo
+        self._ingreso_mensual = ingreso_mensual
+        self._fecha_registro = fecha_registro
+        self._nivel_membresia = nivel_membresia
+    
+    # Property para codigo (Getter y Setter)
+    @property
+    def codigo(self):
+        return self._codigo
+    
+    @codigo.setter
+    def codigo(self, nuevo_codigo):
+        self._codigo = nuevo_codigo
+    
+    # Property para ingreso_mensual (Getter y Setter)
+    @property
+    def ingreso_mensual(self):
+        return self._ingreso_mensual
+    
+    @ingreso_mensual.setter
+    def ingreso_mensual(self, nuevo_ingreso):
+        self._ingreso_mensual = nuevo_ingreso
+
+    # Property para fecha_registro (Getter y Setter)
+    @property
+    def fecha_registro(self):
+        return self._fecha_registro
+    
+    @fecha_registro.setter
+    def fecha_registro(self, nueva_fecha):
+        self._fecha_registro = nueva_fecha
+    
+    # Property para nivel_membresia (Getter y Setter)
+    @property
+    def nivel_membresia(self):
+        return self._nivel_membresia
+    
+    @nivel_membresia.setter
+    def nivel_membresia(self, nuevo_nivel):
+        self._nivel_membresia = nuevo_nivel
+    
+    # Método __str__ para representación en string
+    def __str__(self):
+        # NOTA: Llama a la representación en string de la clase Persona
+        info_persona = Persona.__str__(self)
+        return f'Cliente: {{{info_persona}, Código: {self._codigo}, Ingreso Mensual: {self._ingreso_mensual}, Fecha Registro: {self._fecha_registro}, Nivel Membresía: {self._nivel_membresia}}}'
+
+
+# Ejemplo de uso
+if __name__ == '__main__':
+    
+    # Instancia de Cliente con los parámetros actualizados
+    objCliente2 = Cliente(codigo=55, nombre_completo='Javier Pérez', correo_electronico='jperez@mail.com',
+                          sexo='M', profesion='Arquitecto', edad_persona=45, 
+                          documento='1122334455', ingreso_mensual=2200.75,
+                          fecha_registro='2023-11-20', nivel_membresia='Gold')
+    
+    print("--- Nuevo Objeto Cliente ---")
+    print(objCliente2)
+    print('*' * 80)
+    
+    # Accediendo a atributos con los nuevos nombres de property
+    print(f"Código del Cliente: {objCliente2.codigo}")
+    print(f"Ingreso Mensual: ${objCliente2.ingreso_mensual}")
+    print(f"Nivel Membresía: {objCliente2.nivel_membresia}")
+    
+    # Modificando un valor con el setter
+    objCliente2.nivel_membresia = 'Platinum'
+    print(f"Nivel Membresía Actualizado: {objCliente2.nivel_membresia}")
